@@ -1,0 +1,12 @@
+# builder.txt — NOT used as an LLM system prompt.
+#
+# The Builder agent does NOT call the LLM directly.
+# _run_build() in controller.py calls CodeyBridge.run() which
+# invokes codey2 --yolo with the CODEY_PROMPT from the Planner.
+#
+# The actual build instructions come from:
+#   1. The CODEY_PROMPT field in each TASK from planner.txt output
+#   2. Codey-v2's own internal system prompt (~/.codey-v2/roles/)
+#
+# To change how Codey writes code, edit:
+#   ~/.codey-v2/roles/  or  ~/.codey-v2/config.json

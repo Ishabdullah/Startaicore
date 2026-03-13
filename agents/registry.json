@@ -1,0 +1,35 @@
+{
+  "registry_version": "3.0",
+  "last_updated": "2026-03-10",
+  "agents": {
+    "director": {
+      "id": "director",
+      "name": "Director Agent",
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "role_file": "roles/director.txt",
+      "status": "active"
+    },
+    "planner": {
+      "id": "planner",
+      "name": "Planner Agent",
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "role_file": "roles/planner.txt",
+      "status": "active"
+    },
+    "builder": {
+      "id": "builder",
+      "name": "Codey Builder (Codey-v2 daemon)",
+      "model": "Qwen2.5-Coder-7B via codey2",
+      "role_file": "roles/builder.txt",
+      "status": "active",
+      "codey_repo": "https://github.com/Ishabdullah/Codey-v2"
+    },
+    "auditor": {
+      "id": "auditor",
+      "name": "Auditor Agent",
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "role_file": "roles/auditor.txt",
+      "status": "active"
+    }
+  }
+}

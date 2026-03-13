@@ -1,0 +1,11 @@
+{
+  "workflow_id": "default",
+  "name": "Standard Goal Execution",
+  "sequence": [
+    {"step": 1, "agent": "director",  "on_failure": "abort"},
+    {"step": 2, "agent": "planner",   "on_failure": "abort"},
+    {"step": 3, "agent": "builder",   "on_failure": "revise", "max_revisions": 3},
+    {"step": 4, "agent": "auditor",   "on_revise": "return_to_step_3", "on_pass": "next_task"}
+  ],
+  "completion": "all_tasks_passed"
+}

@@ -1,0 +1,7 @@
+logs/
+memory/history.db
+research/cache/
+human_tasks/
+__pycache__/
+*.pyc
+*.log

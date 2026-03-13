@@ -1,0 +1,83 @@
+{
+  "project": "Startaicore",
+  "version": "4.0.0",
+  "description": "Self-building AI business system \u2014 Termux / Samsung S24 Ultra",
+  "models": {
+    "reasoning": {
+      "name": "Qwen3-4B-Instruct",
+      "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "used_by": [
+        "director",
+        "planner",
+        "auditor"
+      ],
+      "context_length": 8192,
+      "max_tokens": 1536,
+      "temperature": 0.7,
+      "timeout_seconds": 480,
+      "threads": 3,
+      "batch_size": 256,
+      "cache_type_k": "q8_0",
+      "cache_type_v": "q8_0"
+    },
+    "coding": {
+      "name": "Qwen2.5-Coder-7B via Codey-v2 daemon",
+      "daemon_cli": "codey2",
+      "daemon_manager": "codeyd2",
+      "codey_path": "$HOME/codey-v2",
+      "repo": "https://github.com/Ishabdullah/Codey-v2",
+      "used_by": [
+        "builder"
+      ],
+      "timeout_seconds": 300
+    }
+  },
+  "llm": {
+    "binary": "llama-cli",
+    "models_dir": "$HOME/models",
+    "llama_dir": "$HOME/llama.cpp",
+    "llama_bin": "$HOME/llama.cpp/build/bin/llama-cli"
+  },
+  "paths": {
+    "workspace": "$HOME/startaicore_workspace",
+    "agent_scripts": "$HOME/startaicore/agent_scripts",
+    "shared": "$HOME/startaicore/shared",
+    "business": "$HOME/startaicore/business",
+    "roles": "roles/",
+    "agents": "agents/",
+    "memory": "memory/",
+    "tools": "tools/",
+    "logs": "logs/",
+    "human_tasks": "human_tasks/",
+    "research": "research/"
+  },
+  "workflow": {
+    "sequence": [
+      "director",
+      "planner",
+      "builder",
+      "auditor"
+    ],
+    "max_revisions": 3,
+    "retry_on_fail": true,
+    "max_tasks_per_pass": 3,
+    "max_passes": 6,
+    "test_on_complete": true
+  },
+  "vault": {
+    "path": "$HOME/.startaicore_vault.json",
+    "note": "NEVER commit this file \u2014 contains API keys"
+  },
+  "scheduler": {
+    "enabled": true,
+    "cron_file": "$HOME/startaicore/startaicore.cron",
+    "log_dir": "$HOME/startaicore/logs/agents"
+  },
+  "research": {
+    "enabled": true,
+    "ddg_api": "https://api.duckduckgo.com/",
+    "yahoo_finance": "https://query1.finance.yahoo.com/v8/finance/chart/",
+    "wikipedia_api": "https://en.wikipedia.org/api/rest_v1/page/summary/",
+    "cache_seconds": 3600
+  }
+}
